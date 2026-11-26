@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signups</title>
+    <style>
+        body{
+            background-color: black;
+        }
+        h1 {
+            color: orange;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 1em;
+        }
+        .orange-accent {
+            color: orange;
+        }
+        .signups-container {
+            width: 50%;
+            margin: 0 auto;
+            padding: 2em;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+        @media screen and (max-width: 600px) {
+            .signups-container {
+                width: 100%;
+            }
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2em;
+        }
+        th, td {
+            padding: 0.5em;
+            border: 1px solid orange;
+            text-align: left;
+        }
+        th {
+            background-color: orange;
+            color: black;
+        }
+        button {
+            padding: 0.5em 1em;
+            background-color: orange;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: darkorange;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/fetch@3.10.3/dist/fetch.umd.js"></script>
+</head>
+<body>
+    <h1>Signups List</h1>
+    <div id="signups-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Start Date</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody id="signups-table">
+            </tbody>
+        </table>
+        <button onclick="loadSignups()">Load Signups</button>
+    </div>
+    <script src="signups.js"></script>
+</body>
+</html>

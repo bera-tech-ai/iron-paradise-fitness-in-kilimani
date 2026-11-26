@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Paradise Fitness | Kilimani, Nairobi</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: Impact, 'Arial Black', Arial, sans-serif;
+            color: #ffffff;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- HEADER ----- */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 4px solid #ff6600;
+        }
+
+        header h1 {
+            font-size: 4.2rem;
+            color: #ff6600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+
+        header .subtitle {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-top: 6px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        header .tagline {
+            font-size: 1.3rem;
+            color: #cccccc;
+            margin-top: 14px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* ----- SECTION TITLES ----- */
+        section {
+            padding: 60px 20px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            color: #ff6600;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ----- MEMBERSHIP PLANS ----- */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .plan-card {
+            background-color: #0a0a0a;
+            border: 3px solid #ff6600;
+            border-radius: 12px;
+            padding: 32px 20px 28px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .plan-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.25);
+        }
+
+        .plan-card .plan-name {
+            font-size: 1.7rem;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .plan-card .plan-price {
+            font-size: 2.6rem;
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        .plan-card .plan-duration {
+            font-size: 1rem;
+            color: #aaaaaa;
+            margin-top: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ----- CLASS SCHEDULE ----- */
+        .schedule-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .schedule-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #0a0a0a;
+            font-size: 1.1rem;
+        }
+
+        .schedule-table thead {
+            background-color: #ff6600;
+            color: #0a0a0a;
+        }
+
+        .schedule-table th {
+            padding: 16px 20px;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .schedule-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #2a2a2a;
+            color: #ffffff;
+        }
+
+        .schedule-table tbody tr:hover {
+            background-color: #1a1a1a;
+        }
+
+        /* ----- TRAINERS ----- */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .trainer-card {
+            background-color: #0f0f0f;
+            border: 2px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 30px 20px 26px;
+            text-align: center;
+            transition: border-color 0.2s ease;
+        }
+
+        .trainer-card:hover {
+            border-color: #ff6600;
+        }
+
+        .trainer-img {
+            width: 200px;
+            height: 200px;
+            background-color: #ff6600;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #0a0a0a;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .trainer-card .trainer-name {
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .trainer-card .trainer-bio {
+            font-size: 1rem;
+            color: #aaaaaa;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ----- OPENING HOURS ----- */
+        .hours-list {
+            max-width: 600px;
+            margin: 0 auto;
+            list-style: none;
+            font-size: 1.3rem;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #1a1a1a;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list .day {
+            color: #ffffff;
+        }
+
+        .hours-list .time {
+            color: #ff6600;
+        }
+
+        /* ----- SIGNUP FORM ----- */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #0f0f0f;
+            border: 2px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 40px 36px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            background-color: #0a0a0a;
+            border: 2px solid #333333;
+            border-radius: 6px;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ff6600;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            background-color: #ff6600;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            font-family: Impact, 'Arial Black', Arial, sans-serif;
+            letter:ing: 1px solid #ff6600;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background-color: #e65c00;
+            transform: scale(1.02);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            color: #00cc66;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        footer {
+            background-color: #111111;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 2px solid #ff6600;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1rem;
+            color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>IRON PARADISE FITNESS</h1>
+            <p class="subtitle">Kilimani, Nairobi</p>
+            <p class="tagline">Forge Your Strength. Own Your Fitness.</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#membership">Membership</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#hours">Hours</a>
+        <a href="#signup">Join Now</a>
+    </nav>
+
+    <section id="membership">
+        <div class="container">
+            <h2>MEMBERSHIP PLANS</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3>Monthly</h3>
+                    <p class="price">KSh 4,000</p>
+                    <p>Flexible month-to-month</p>
+                </div>
+                <div class="plan-card">
+                    <h3>Quarterly</h3>
+                    <p class="price">KSh 10,500</p>
+                    <p>Save with 3-month commitment</p>
+                </div>
+                <div class="plan-card">
+                    <h3>Annual</h3>
+                    <p class="price">KSh 36,000</p>
+                    <p>Best value – full year access</p>
+                </div>
+                <div class="plan-card">
+                    <h3>Student Monthly</h3>
+                    <p class="price">KSh 2,500</p>
+                    <p>Valid student ID required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule">
+        <div class="container">
+            <h2>CLASS SCHEDULE</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mon / Wed / Fri</td>
+                        <td>6:00 AM</td>
+                        <td>Spin</td>
+                    </tr>
+                    <tr>
+                        <td>Mon / Wed / Fri</td>
+                        <td>6:00 PM</td>
+                        <td>Aerobics</td>
+                    </tr>
+                    <tr>
+                        <td>Tue / Thu</td>
+                        <td>7:00 AM</td>
+                        <td>Yoga</td>
+                    </tr>
+                    <tr>
+                        <td>Tue / Thu</td>
+                        <td>5:30 PM</td>
+                        <td>CrossFit</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>8:00 AM</td>
+                        <td>Bootcamp</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="trainers">
+        <div class="container">
+            <h2>MEET OUR TRAINERS</h2>
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-img">CD</div>
+                    <h3>Coach Dan</h3>
+                    <p>Strength and conditioning specialist</p>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-img">CM</div>
+                    <h3>Coach Mercy</h3>
+                    <p>Yoga and flexibility expert</p>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-img">CO</div>
+                    <h3>Coach Otis</h3>
+                    <p>HIIT and CrossFit coach</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hours">
+        <div class="container">
+            <h2>OPENING HOURS</h2>
+            <ul class="hours-list">
+                <li><span>Monday - Saturday:</span> 5:00 AM – 10:00 PM</li>
+                <li><span>Sunday:</span> 7:00 AM – 8:00 PM</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="signup">
+        <div class="container">
+            <h2>JOIN IRON PARADISE</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="e.g. 0712345678">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="plan">Choose Plan</label>
+                    <select id="plan" name="plan" required>
+                        <option value="">-- Select a plan --</option>
+                        <option value="monthly">Monthly KSh 4,000</option>
+                        <option value="quarterly">Quarterly KSh 10,500</option>
+                        <option value="annual">Annual KSh 36,000</option>
+                        <option value="student">Student Monthly KSh 2,500</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+                <button type="submit" class="submit-btn">JOIN NOW</button>
+            </form>
+            <div id="successMessage" class="success-message"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Iron Paradise Fitness Kilimani</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const plan = document.getElementById('plan').value;
+            const startDate = document.getElementById('startDate').value;
+
+            const formData = { name, phone, email, plan, startDate };
+
+            try {
+                const response = await fetch('/api/signups', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    document.getElementById('successMessage').textContent = 'Welcome to Iron Paradise! You\'re now a member.';
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('signupForm').reset();
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                } else {
+                    const errData = await response.json().catch(() => ({}));
+                    alert('Error: ' + (errData.error || 'Signup failed. Please try again.'));
+                }
+            } catch (error) {
+                alert('Network error. Please check your connection and try again.');
+            }
+        });
+    </script>
+
+</body>
+</html>
